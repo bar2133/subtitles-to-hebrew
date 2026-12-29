@@ -140,6 +140,8 @@ Preserve each cue’s original start and end times.
 
 **Dialogue mode** is the default. It includes speech, meaningful on-screen text and subtitled lyrics, and omits sound-only cues. **Accessibility mode** also keeps available speaker labels and sound descriptions. These choices can change the cue count while retaining the source timing for each included cue.
 
+The SRT uses no visible square brackets. Dialogue mode drops annotations while preserving the words spoken alongside them. Accessibility mode uses colons for speakers and parentheses for sound descriptions.
+
 **Each retained cue stays separate**, even if a sentence spans several cues. Only line breaks within a cue may change. When available, the assistant checks matching source-language tracks, audio and frames for missing speech, ambiguous speakers and on-screen signs. It verifies each addition against the scene. A sound-effect label alone does not rule out speech.
 
 ## Quality checks
@@ -148,7 +150,7 @@ The skill gives instructions to your assistant. It does not run tests by itself.
 
 1. **Review meaning twice.** Account for every turn, interruption, meaningful repetition and sign. Matching timestamps alone can hide a missing reply. Verify who did what to whom, gender, negation, conditions, quantities, units and terminology. For example, “tried to open” must not become “opened.” The second review requires a separate, authorized reviewer with fresh context.
 2. **Run local checks on the saved file.** Generate checks at runtime and test them on good and deliberately damaged samples. Compare the output with the source map for coverage, exact timing and preserved identifiers. Check SRT structure, tags, UTF-8 with a single BOM, and both RTL marks on every displayed line. No extra scripts are installed or distributed.
-3. **Check reading speed and direction.** Aim for two lines or fewer, about 40 visible characters per line and at most 15–17 characters per second (CPS). Review any cue over two lines, 40 characters per line or 20 CPS. Where possible, render mixed Hebrew and Latin text in plain and italic lines under both default and automatic bidirectional layout. If an acronym moves, test a matched pair of invisible direction markers around it, leaving Hebrew prefixes and sentence punctuation outside.
+3. **Check reading speed and direction.** Aim for two lines or fewer, about 40 visible characters per line and at most 15–17 characters per second (CPS). Review any cue over two lines, 40 characters per line or 20 CPS. Where possible, render mixed Hebrew and Latin text in plain and italic lines under both default and automatic bidirectional layout. For italic Hebrew, invisible RTL controls sit inside the italic tags and keep the punctuation and speaker dash with the text.
 4. **Fix and retest.** Check corrected passages and their neighbors against the source in both reviews. Repeat all saved-file checks, reading-speed measurements and relevant rendering tests.
 
 **The only translation output is a verified Hebrew SRT per video.** Validation stays internal. If a required check fails or cannot run, the assistant withholds that file and explains what is needed. Other verified files in a batch can still be delivered.
