@@ -6,7 +6,7 @@ Translate existing subtitles from any language into natural Hebrew. Start with a
 
 The entire skill lives in [SKILL.md](SKILL.md). You can use it with any LLM harness that loads skills or accepts custom instructions. It includes no scripts and requires no separate translation API. The tools needed depend on your [source format](#input-requirements).
 
-[Install](#installation) · [Try it](#quick-start) · [Examples](#usage-examples) · [Verify playback](#playback-and-troubleshooting)
+[Install](#installation) · [Try it](#quick-start) · [Examples](#usage-examples) · [Quality checks](#quality-checks) · [Verify playback](#playback-and-troubleshooting)
 
 ## Installation
 
@@ -18,7 +18,7 @@ Choose the method that fits your environment.
 2. Put it in a folder named `subtitles-to-hebrew` inside your harness’s skills directory, or import it through the harness’s skill manager.
 3. Select `subtitles-to-hebrew` when you start a task. If your harness has no skill loader, attach or paste the contents of `SKILL.md` as instructions before your request.
 
-For a standalone SRT, provide the subtitle text or attach the file. To extract embedded tracks or save files directly, the harness needs access to the relevant files and tools. In a text-only chat, ask for the translated SRT as plain text and save it yourself. File-level and playback checks require tools.
+For a standalone SRT, paste the subtitle text or attach the file. A text-only chat can return a draft. A verified result requires access to local file checks and a separate reviewer. See [Quality checks](#quality-checks).
 
 <details>
 <summary>Claude Code</summary>
@@ -135,10 +135,29 @@ by cue number. Do not modify either file.
 | --- | --- |
 | 1. Source and characters | Selects the requested track or looks for a complete original-language track. Aligns alternate captions by time and dialogue, accounting for split cues. |
 | 2. Translation | Reads across cue boundaries, handles multilingual exchanges and tracks Hebrew name spellings in a glossary. Saves progress for long jobs. |
-| 3. Editorial review | Compares each cue with the source, checks gender and number, resolves idioms and flags accidental omissions or repetitions. Reviews cues above 20 visible characters per second. |
-| 4. Playback checks | Reopens the saved file and checks timing, numbering, italics, line breaks, UTF-8 encoding and right-to-left marks. Reports unresolved issues and any checks that could not run. |
+| 3. Editorial review | Two reviews cover every source cue, exclusion and addition. The second reviewer checks the translation independently, without seeing the first verdict. |
+| 4. Validation and delivery | Runs local checks on the saved SRT, inspects rendered samples when possible and reports measured results before releasing the file. |
 
 **Dialogue mode** is the default. It includes speech, meaningful on-screen text and subtitled lyrics, and omits sound-only cues. **Accessibility mode** also keeps available speaker labels and sound descriptions. These choices can change the cue count while retaining the source timing for each included cue.
+
+## Quality checks
+
+The skill gives instructions to your assistant. It does not run tests by itself. For a verified translation, the assistant must:
+
+1. **Review every cue twice.** Check meaning, speaker and addressee, gender, names, terminology and continuity. The second review needs a separate, authorized reviewer with fresh context. A second self-check is useful but does not qualify as independent.
+2. **Run local checks on the saved file.** Generate checks at runtime and test them on good and deliberately damaged samples. Compare the output with the source map for coverage, exact timing and preserved identifiers. Check SRT structure, tags, UTF-8 with a single BOM, and both RTL marks on every displayed line. No extra scripts are installed or distributed.
+3. **Measure readability.** Aim for at most two lines of about 40 visible characters each and 15–17 characters per second (CPS) or less. Review every cue over two lines, 40 characters per line or 20 CPS. Explain unavoidable exceptions by cue number.
+4. **Report what actually ran.** File parsing, visual inspection and testing in your player are separate checks. A file can parse correctly while a player displays mixed Hebrew and Latin text in the wrong order.
+
+The report identifies the source, track, mode and file version. Each check gets a status, measurements or a reason, and affected cues with any corrective action. Example rows (illustrative):
+
+| Check | Status | Measured result or reason | Cues and action |
+| --- | --- | --- | --- |
+| Timing | PASS | 11/11 time pairs match | No changes |
+| RTL | FAIL | 13/14 lines valid | Cue 3: restore missing end mark and retest |
+| Target player | NOT TESTED | Player unavailable | Check on the intended device |
+
+**FAIL** blocks completion. Fix the problem, review affected dialogue and rerun validation. If no check fails but a required check is **NOT TESTED**, the result is an unverified draft. Only **PASS** qualifies for final delivery. Both reviews, programmatic checks and any explicitly requested tests are required. An unavailable optional playback check alone does not block delivery.
 
 ## Input requirements
 
