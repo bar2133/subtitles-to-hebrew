@@ -4,44 +4,51 @@
 
 Translate existing subtitles from any language into natural Hebrew. Start with a subtitle file or an embedded track in a video such as an MKV. The result is a separate `.heb.srt` file with the original timing of retained cues and right-to-left (RTL) formatting.
 
-The entire skill lives in [SKILL.md](SKILL.md). You can use it with any LLM harness that loads skills or accepts custom instructions. It includes no scripts and requires no separate translation API. The tools needed depend on your [source format](#input-requirements).
+The skill consists of [SKILL.md](SKILL.md) and five required Markdown references. It works with LLM tools that can read the package or accept all six files as instructions. No scripts are bundled, and no translation API is required. Local tool requirements depend on the [input format](#input-requirements).
 
 [Install](#installation) · [Try it](#quick-start) · [Examples](#usage-examples) · [Quality checks](#quality-checks) · [Verify playback](#playback-and-troubleshooting)
 
 ## Installation
 
-Choose the method that fits your environment.
+**Install the whole folder.** Downloading only `SKILL.md` leaves the workflow incomplete. If you installed the old single-file version, back up any local edits and replace the entry point and the entire `references/` folder together, using the same release. Avoid a second copy in another skills directory.
 
-### Load the skill in your harness
+### Any LLM tool
 
-1. Download [SKILL.md](https://raw.githubusercontent.com/bar2133/subtitles-to-hebrew/main/SKILL.md).
-2. Put it in a folder named `subtitles-to-hebrew` inside your harness’s skills directory, or import it through the harness’s skill manager.
-3. Select `subtitles-to-hebrew` when you start a task. If your harness has no skill loader, attach or paste the contents of `SKILL.md` as instructions before your request.
+1. [Download the repository ZIP](https://github.com/bar2133/subtitles-to-hebrew/archive/refs/heads/main.zip) and unpack it. Rename the extracted `subtitles-to-hebrew-main` folder to `subtitles-to-hebrew`.
+2. Move that folder into your tool’s skills directory or import it with its skill manager. Check that `SKILL.md` and `references/` are directly inside it, with no extra directory level.
+3. Select `subtitles-to-hebrew`. If your tool cannot follow links to local files, attach all six files below together, keeping their names. Start with `SKILL.md`. The two READMEs are documentation only.
 
-For a standalone SRT, paste the subtitle text or attach the file. A text-only chat can help review wording but cannot verify a saved file. A verified result requires access to local file checks and a separate reviewer. See [Quality checks](#quality-checks).
+| Required file | When it is used |
+| --- | --- |
+| [SKILL.md](SKILL.md) | Entry point, MKV stop rule, workflow and delivery |
+| [source-analysis.md](references/source-analysis.md) | Pass 1: track selection, timing, cast and cue mapping |
+| [translation.md](references/translation.md) | Pass 2: Hebrew phrasing, names, identifiers and continuity |
+| [editorial-review.md](references/editorial-review.md) | Pass 3: two reviews of every cue |
+| [rtl-formatting.md](references/rtl-formatting.md) | Pass 4: Unicode direction, italics and mixed scripts |
+| [validation.md](references/validation.md) | Pass 4: file checks, corrections and retesting |
+
+If a required file is missing, the assistant stops and names it. A text-only chat can review wording, but verified output requires local file checks and an independent reviewer. See [Quality checks](#quality-checks).
 
 <details>
 <summary>Claude Code</summary>
 
-On macOS or Linux, run this in a terminal to install the skill for your user account. This replaces any existing copy at that path.
+For a fresh personal install on macOS or Linux with Git:
 
 <div dir="ltr">
 
 ```sh
-curl --fail --location --create-dirs \
-  --output "$HOME/.claude/skills/subtitles-to-hebrew/SKILL.md" \
-  https://raw.githubusercontent.com/bar2133/subtitles-to-hebrew/main/SKILL.md
+git clone --depth 1 https://github.com/bar2133/subtitles-to-hebrew.git "$HOME/.claude/skills/subtitles-to-hebrew"
 ```
 
 </div>
 
-For a project-only install, save [SKILL.md](SKILL.md) at `.claude/skills/subtitles-to-hebrew/SKILL.md` under the project root instead. In Claude Code, check `/skills`, then try:
+For one project, use `.claude/skills/subtitles-to-hebrew` under the project root instead. If you installed with Git, update from inside that folder with `git pull --ff-only`. For a previous manual or single-file install, follow the ZIP upgrade instructions above. Check `/skills`, then try:
 
 ```text
 /subtitles-to-hebrew Translate "Night Train.en.srt" into Hebrew.
 ```
 
-See the [Claude Code skills guide](https://code.claude.com/docs/en/skills) for more installation options.
+See the [Claude Code skills guide](https://code.claude.com/docs/en/skills).
 
 </details>
 
@@ -53,16 +60,17 @@ Paste this prompt into Codex:
 ```text
 $skill-installer Install https://github.com/bar2133/subtitles-to-hebrew
 from the repository root (path ".") with the name subtitles-to-hebrew.
+Include SKILL.md and the complete references/ directory.
 ```
 
-Alternatively, save `SKILL.md` manually in one of these locations:
+For manual installation, put the complete folder in one of these locations:
 
-| Scope | File location |
+| Scope | Skill directory |
 | --- | --- |
-| All your projects | `~/.agents/skills/subtitles-to-hebrew/SKILL.md` |
-| One repository | `.agents/skills/subtitles-to-hebrew/SKILL.md` under the project root |
+| All your projects | `~/.agents/skills/subtitles-to-hebrew/` |
+| One repository | `.agents/skills/subtitles-to-hebrew/` under the project root |
 
-On Windows, use your user profile folder in place of `~`. Type `$` in Codex to look for `subtitles-to-hebrew`. If it doesn't appear, restart Codex. See the [Codex skills guide](https://learn.chatgpt.com/docs/build-skills) for details.
+On Windows, use your user profile folder in place of `~`. Type `$` in Codex to look for `subtitles-to-hebrew`. If it doesn't appear, restart Codex. See the [Codex skills guide](https://learn.chatgpt.com/docs/build-skills).
 
 </details>
 

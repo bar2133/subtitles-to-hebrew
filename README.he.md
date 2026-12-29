@@ -6,38 +6,45 @@
 
 תרגמו כתוביות קיימות מכל שפה לעברית טבעית. אפשר להתחיל מקובץ כתוביות נפרד או מרצועת כתוביות שמוטמעת בקובץ וידאו כמו MKV. התוצאה היא קובץ נפרד בסיומת `.heb.srt` עם תמיכה בכתיבה מימין לשמאל (RTL). כל כתובית שנכללת בתרגום שומרת על זמני ההתחלה והסיום שלה במקור.
 
-כל ההנחיות נמצאות בקובץ אחד, [SKILL.md](SKILL.md). אפשר להשתמש בו בכל סביבת עבודה עם מודל שפה שתומכת בטעינת מיומנויות (Skills) או בקבלת הנחיות מותאמות אישית. אין סקריפטים נלווים ואין צורך בשירות תרגום נפרד. הכלים הדרושים תלויים [בסוג הקלט](#דרישות-לפי-סוג-הקלט).
+המיומנות כוללת את [SKILL.md](SKILL.md) וחמישה קובצי הנחיות נדרשים בפורמט Markdown. אפשר להשתמש בה בכל סביבת עבודה עם מודל שפה שיכולה לקרוא את התיקייה או לקבל את כל ששת הקבצים כהנחיות. אין סקריפטים נלווים ואין צורך בשירות תרגום נפרד. הכלים המקומיים הדרושים תלויים [בסוג הקלט](#דרישות-לפי-סוג-הקלט).
 
 [התקנה](#התקנה) · [התחלה מהירה](#התחלה-מהירה) · [דוגמאות לשימוש](#דוגמאות-לשימוש) · [בקרת איכות](#בקרת-איכות) · [ניגון ופתרון בעיות](#ניגון-ופתרון-בעיות)
 
 ## התקנה
 
-בחרו את השיטה שמתאימה לסביבת העבודה שלכם.
+**התקינו את התיקייה בשלמותה.** הקובץ `SKILL.md` לבדו אינו מספיק. אם התקנתם בעבר את הגרסה שכללה קובץ יחיד, גבו שינויים מקומיים והחליפו יחד את הקובץ הראשי ואת כל תיקיית `references/` בקבצים מאותה גרסה. אל תתקינו עותק נוסף בתיקיית מיומנויות אחרת.
 
-### טעינת המיומנות בסביבת העבודה
+### כל סביבת עבודה עם מודל שפה
 
-1. הורידו את הקובץ [SKILL.md](https://raw.githubusercontent.com/bar2133/subtitles-to-hebrew/main/SKILL.md).
-2. בספריית המיומנויות של סביבת העבודה, צרו תיקייה בשם `subtitles-to-hebrew` ושמרו בה את הקובץ. לחלופין, ייבאו אותו דרך מנהל המיומנויות.
-3. בתחילת המשימה בחרו ב־`subtitles-to-hebrew`. אם אין בסביבה תמיכה בטעינת מיומנויות, צרפו את הקובץ או הדביקו את תוכנו כהנחיות לפני הבקשה.
+1. [הורידו את המאגר כקובץ ZIP](https://github.com/bar2133/subtitles-to-hebrew/archive/refs/heads/main.zip) וחלצו אותו. שנו את שם התיקייה מ־`subtitles-to-hebrew-main` ל־`subtitles-to-hebrew`.
+2. העבירו את התיקייה לספריית המיומנויות של סביבת העבודה או ייבאו אותה דרך מנהל המיומנויות. ודאו שהקובץ `SKILL.md` והתיקייה `references/` נמצאים ישירות בתוכה, בלי תיקיית ביניים.
+3. בחרו ב־`subtitles-to-hebrew`. אם אין תמיכה בפתיחת קישורים לקבצים מקומיים, צרפו יחד את כל ששת הקבצים שלהלן בשמותיהם המקוריים והנחו את העוזר להתחיל ב־`SKILL.md`. שני קובצי ה־README מיועדים לתיעוד בלבד.
 
-לקובץ SRT נפרד מספיק לצרף את הקובץ או להדביק את הטקסט. בצ׳אט שתומך בטקסט בלבד אפשר לבדוק ניסוחים, אך אי אפשר לאמת את הקובץ השמור. כדי לאשר את התרגום נדרשות גישה לכלים מקומיים לבדיקת הקובץ וביקורת נוספת של גורם בלתי תלוי. ראו [בקרת איכות](#בקרת-איכות).
+| קובץ נדרש | תפקיד |
+| --- | --- |
+| [SKILL.md](SKILL.md) | נקודת הכניסה, כלל העצירה בקובצי MKV, סדר השלבים ומסירת התוצר |
+| [source-analysis.md](references/source-analysis.md) | שלב 1: בחירת רצועה, תזמון, זיהוי הדמויות ומיפוי הכתוביות |
+| [translation.md](references/translation.md) | שלב 2: ניסוח בעברית, שמות, מזהים ורצף בין הסצנות |
+| [editorial-review.md](references/editorial-review.md) | שלב 3: שתי ביקורות על כל כתובית |
+| [rtl-formatting.md](references/rtl-formatting.md) | שלב 4: כיווניות, כתב נטוי ושילוב עברית עם כתבים אחרים |
+| [validation.md](references/validation.md) | שלב 4: בדיקות הקובץ, תיקונים ובדיקה חוזרת |
+
+אם חסר קובץ נדרש, העוזר עוצר ומציין את שמו. בצ׳אט שתומך בטקסט בלבד אפשר לבדוק ניסוחים, אך כדי לאשר תרגום סופי נדרשות בדיקות מקומיות של הקובץ וביקורת עצמאית. ראו [בקרת איכות](#בקרת-איכות).
 
 <details>
 <summary>התקנה ב־Claude Code</summary>
 
-להתקנה בחשבון המשתמש שלכם ב־macOS או ב־Linux, הריצו את הפקודה הבאה במסוף. אם קיים עותק של הקובץ בנתיב הזה, הפקודה תחליף אותו.
+להתקנה אישית חדשה ב־macOS או ב־Linux עם Git:
 
 <div dir="ltr">
 
 ```sh
-curl --fail --location --create-dirs \
-  --output "$HOME/.claude/skills/subtitles-to-hebrew/SKILL.md" \
-  https://raw.githubusercontent.com/bar2133/subtitles-to-hebrew/main/SKILL.md
+git clone --depth 1 https://github.com/bar2133/subtitles-to-hebrew.git "$HOME/.claude/skills/subtitles-to-hebrew"
 ```
 
 </div>
 
-להתקנה בפרויקט אחד בלבד, שמרו את [SKILL.md](SKILL.md) בתיקיית הפרויקט בנתיב <span dir="ltr"><code>.claude/skills/subtitles-to-hebrew/SKILL.md</code></span>. ב־Claude Code בדקו שהמיומנות מופיעה ברשימה באמצעות `/skills`, ואז נסו את הפקודה הבאה:
+להתקנה בפרויקט יחיד השתמשו בנתיב <span dir="ltr"><code>.claude/skills/subtitles-to-hebrew</code></span> בתיקייה הראשית של הפרויקט. אם התקנתם באמצעות Git, עדכנו מתוך תיקיית המיומנות באמצעות `git pull --ff-only`. להתקנה ידנית או לשדרוג מגרסה של קובץ יחיד השתמשו בהוראות ה־ZIP למעלה. בדקו את רשימת המיומנויות באמצעות `/skills`, ואז נסו:
 
 <div dir="ltr">
 
@@ -47,7 +54,7 @@ curl --fail --location --create-dirs \
 
 </div>
 
-לאפשרויות נוספות ראו את [מדריך המיומנויות של Claude Code](https://code.claude.com/docs/en/skills).
+פרטים נוספים [במדריך המיומנויות של Claude Code](https://code.claude.com/docs/en/skills).
 
 </details>
 
@@ -61,16 +68,17 @@ curl --fail --location --create-dirs \
 ```text
 $skill-installer Install https://github.com/bar2133/subtitles-to-hebrew
 from the repository root (path ".") with the name subtitles-to-hebrew.
+Include SKILL.md and the complete references/ directory.
 ```
 
 </div>
 
-לחלופין, שמרו את `SKILL.md` ידנית באחד מהמיקומים הבאים:
+להתקנה ידנית מקמו את התיקייה המלאה באחד הנתיבים הבאים:
 
-| היקף ההתקנה | מיקום הקובץ |
+| היקף ההתקנה | תיקיית המיומנות |
 | --- | --- |
-| כל הפרויקטים שלכם | <span dir="ltr"><code>~/.agents/skills/subtitles-to-hebrew/SKILL.md</code></span> |
-| מאגר יחיד | בתיקייה הראשית של הפרויקט, בנתיב <span dir="ltr"><code>.agents/skills/subtitles-to-hebrew/SKILL.md</code></span> |
+| כל הפרויקטים שלכם | <span dir="ltr"><code>~/.agents/skills/subtitles-to-hebrew/</code></span> |
+| מאגר יחיד | בתיקייה הראשית של הפרויקט, בנתיב <span dir="ltr"><code>.agents/skills/subtitles-to-hebrew/</code></span> |
 
 ב־Windows השתמשו בתיקיית פרופיל המשתמש במקום `~`. כדי לבדוק את ההתקנה, הקלידו `$` ב־Codex וחפשו את `subtitles-to-hebrew`. אם המיומנות לא מופיעה, הפעילו מחדש את Codex. פרטים נוספים זמינים [במדריך המיומנויות של Codex](https://learn.chatgpt.com/docs/build-skills).
 
