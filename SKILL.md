@@ -9,7 +9,7 @@ Start from existing timed subtitles. Deliver a separate, playable Hebrew SRT by 
 
 ## Scope and defaults
 
-- Follow the user's source, destination, format, accessibility and terminology choices. For “create Hebrew subs” use dialogue mode, original names, original timing and the four passes below. Proceed without a questionnaire. Ask only when a consequential choice remains unresolved, such as two incompatible editions with no clear match.
+- Follow the user's source, destination, format, accessibility and terminology choices. For “create Hebrew subs” use dialogue mode, natural Hebrew names, original timing and the four passes below. Proceed without a questionnaire. Ask only when a consequential choice remains unresolved, such as two incompatible editions with no clear match.
 - **Dialogue mode:** include speech, meaningful on-screen text and source-captioned lyrics. Use speaker labels as evidence before removing redundant labels and sound-only cues. Keep speech in mixed cues. Brackets alone do not identify sound effects.
 - **Accessibility mode:** when requested or the supplied track is intended for accessible output, translate meaningful sound descriptions, speaker labels and music cues too. Prefer a complete SDH (subtitles for deaf and hard-of-hearing viewers) or closed-caption track. Disclose missing information instead of inventing sounds.
 - **Review only:** inspect and report without changing files. For corrections, keep good wording and recheck every cue against the supplied source. If only Hebrew is available, limit claims to Hebrew fluency, internal consistency and technical checks.
@@ -42,10 +42,13 @@ Start from existing timed subtitles. Deliver a separate, playable Hebrew SRT by 
 - Translate directly as a language model in scene-sized batches. Read whole sentences across lines and cue boundaries. Carry adjacent context into each batch but emit each mapped fragment only once. Inspect every language in multilingual cues. Translate meaningful switches, preserve accurate existing Hebrew, and retain deliberate incomprehensibility when the source withholds meaning.
 - Use concise, contemporary Israeli Hebrew matching register, slang, humor, profanity and emotion. Preserve negation, uncertainty, quantities and units. Resolve military, medical, technical, legal and other jargon in context. Identify the speaker, addressee and third parties at each turn. Prefer natural neutral phrasing where evidence remains inconclusive.
 
-### Preserve original names and identifiers
+### Localize names and preserve identifiers
 
-- By default keep proper names, acronyms, initialisms, people, places, organizations, brands, call signs and model codes exactly as supplied in any script. Preserve spelling, case, diacritics, punctuation, numbers and internal spaces. Keep `FBI` and `CIA` intact. Translate surrounding prose and generic roles. Place Hebrew prefixes outside identifiers, for example `ה־FBI`.
-- Distinguish names from ordinary words by context. Preserve the alias used in the scene. Do not insert names from metadata. Use the supplied spelling when an original cannot be verified. If the user requests transliteration or localized names, record consistent substitutions in the glossary and limit changes to that scope. Keep acronyms and codes intact unless explicitly included.
+- **People:** Use the established Hebrew spelling for the person or character. Otherwise transliterate the name into Hebrew according to its pronunciation in the source language. For example, “Are you ready, Noa?” becomes “את מוכנה, נועה?” Use the alias spoken in the scene. Do not translate a name's literal meaning or insert names from metadata.
+- **Places:** Use conventional Hebrew names such as ניו יורק for New York and ארצות הברית for the United States. Transliterate unfamiliar place names by pronunciation when no established form exists.
+- **Organizations, acronyms and initialisms:** Use a widely accepted Hebrew equivalent where one exists, such as האו״ם for the United Nations. Otherwise keep the source spelling, including `FBI`, `CIA` and `BMW`. Avoid invented translations and unnecessary expansions. Attach Hebrew prefixes outside the token, as in `ה־FBI`.
+- **Technical identifiers and model numbers:** Copy exact strings such as `X-42`, preserving script, case, digits, spacing and punctuation. Translate surrounding words normally.
+- Record each source form and its chosen rendering in the glossary. Apply it consistently to dialogue, on-screen text and accessible speaker labels. Respect explicit user spellings and distinguish different people or meanings that share a spelling.
 
 ### Long files and resumption
 
@@ -56,7 +59,7 @@ Start from existing timed subtitles. Deliver a separate, playable Hebrew SRT by 
 
 - After drafting, compare every cue afresh against the source and neighboring dialogue. Check questions and answers, idioms, speaker changes, fragments spanning cues, omissions, shifts and accidental repeats, especially at batch boundaries. Preserve intentional repetition.
 - Audit gender and number across the full work by character, including addressees, third parties, radio and phone voices, and SDH descriptions. Check verbs, adjectives, imperatives and pronouns. Revisit earlier cues when later evidence clarifies identity.
-- Check events, relationships, quantities and terminology against later scenes. Preserve intentional deception and uncertainty. Verify retained names character by character against the source or approved glossary. Inspect leftover source text without treating valid names, numeric-only cues or symbols as translation failures.
+- Check events, relationships, quantities and terminology against later scenes. Preserve intentional deception and uncertainty. Compare localized names with the glossary and flag unexplained changes of script or spelling. Check preserved organizations, acronyms and technical identifiers character by character against the source. Inspect remaining source-language text for missed translations, allowing for user-approved exceptions, numbers and symbols.
 - Keep meaningful italics and speaker changes. For two speakers use separate lines with a leading dash on each. Reflow at natural phrase boundaries, aiming for at most two balanced lines of about 40 visible characters each. Keep names, related grammatical units and numbers with units together.
 - For positive durations, divide visible characters including spaces and punctuation by seconds, excluding tags, line breaks and invisible controls. Aim for 15–17 characters per second or less. Review every cue above 20. Condense naturally without losing essential meaning or silently retiming. Report unavoidable exceptions.
 

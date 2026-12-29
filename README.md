@@ -79,12 +79,23 @@ The result is **`Night Train.heb.srt`**. The original stays in place. If the out
 
 ### What changes in translation?
 
-Consider two lines in which someone asks Noa a question and she replies. The Hebrew uses feminine forms for both the person addressed and the speaker. The name, acronym and time keep their original spelling and order.
+Someone asks Noa a question and she replies. The Hebrew uses feminine forms in both lines, writes her name as נועה and keeps `FBI` and `08:30` intact.
 
 | Source | Hebrew |
 | --- | --- |
-| Are you ready, Noa? | <span dir="rtl">את מוכנה, Noa?</span> |
+| Are you ready, Noa? | <span dir="rtl">את מוכנה, נועה?</span> |
 | Yes, I'm ready. Did the FBI call at 08:30? | <span dir="rtl">כן, אני מוכנה. התקשרו מה־FBI ב־08:30?</span> |
+
+### Names and abbreviations
+
+The skill keeps a glossary so each name is spelled consistently throughout the subtitles.
+
+| Category | Default | Examples |
+| --- | --- | --- |
+| People | Use the established Hebrew spelling or transliterate by pronunciation. | Noa → נועה, Daniel → דניאל |
+| Places | Use conventional Hebrew names. Otherwise transliterate by pronunciation. | New York → ניו יורק, United States → ארצות הברית |
+| Organizations and abbreviations | Use a widely accepted Hebrew equivalent when available. Otherwise keep the original spelling. | United Nations → האו״ם, while `FBI`, `CIA` and `BMW` stay unchanged |
+| Technical identifiers and model numbers | Preserve every character, including case and punctuation. | `X-42` stays `X-42` |
 
 ## Usage examples
 
@@ -106,8 +117,8 @@ Keep speaker labels, sound effects and music cues.
 **Customize name handling**
 
 ```text
-Translate "Interview.es.srt". Write people's names in
-Hebrew, but keep organization names, acronyms and product codes unchanged.
+Translate "Interview.es.srt" into Hebrew. For this interview, keep
+the guests' names in Spanish to match the on-screen credits.
 ```
 
 **Review an existing translation without editing it**
@@ -123,7 +134,7 @@ by cue number. Do not modify either file.
 | Pass | What the skill checks |
 | --- | --- |
 | 1. Source and characters | Selects the requested track or looks for a complete original-language track. Aligns alternate captions by time and dialogue, accounting for split cues. |
-| 2. Translation | Reads across cue boundaries, handles multilingual exchanges and maintains a glossary. Preserves names, acronyms and identifiers by default. Saves progress for long jobs. |
+| 2. Translation | Reads across cue boundaries, handles multilingual exchanges and tracks Hebrew name spellings in a glossary. Saves progress for long jobs. |
 | 3. Editorial review | Compares each cue with the source, checks gender and number, resolves idioms and flags accidental omissions or repetitions. Reviews cues above 20 visible characters per second. |
 | 4. Playback checks | Reopens the saved file and checks timing, numbering, italics, line breaks, UTF-8 encoding and right-to-left marks. Reports unresolved issues and any checks that could not run. |
 
