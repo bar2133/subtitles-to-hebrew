@@ -18,7 +18,7 @@ Choose the method that fits your environment.
 2. Put it in a folder named `subtitles-to-hebrew` inside your harness’s skills directory, or import it through the harness’s skill manager.
 3. Select `subtitles-to-hebrew` when you start a task. If your harness has no skill loader, attach or paste the contents of `SKILL.md` as instructions before your request.
 
-For a standalone SRT, paste the subtitle text or attach the file. A text-only chat can return a draft. A verified result requires access to local file checks and a separate reviewer. See [Quality checks](#quality-checks).
+For a standalone SRT, paste the subtitle text or attach the file. A text-only chat can help review wording but cannot verify a saved file. A verified result requires access to local file checks and a separate reviewer. See [Quality checks](#quality-checks).
 
 <details>
 <summary>Claude Code</summary>
@@ -136,9 +136,11 @@ by cue number. Do not modify either file.
 | 1. Source and characters | Selects the requested track or looks for a complete original-language track. Aligns alternate captions by time and dialogue, accounting for split cues. |
 | 2. Translation | Reads across cue boundaries, handles multilingual exchanges and tracks Hebrew name spellings in a glossary. Saves progress for long jobs. |
 | 3. Editorial review | Two reviews cover every source cue, exclusion and addition. The second reviewer checks the translation independently, without seeing the first verdict. |
-| 4. Validation and delivery | Runs local checks on the saved SRT, inspects rendered samples when possible and reports measured results before releasing the file. |
+| 4. Validation and delivery | Runs local checks on the saved SRT, inspects rendered samples when possible and fixes issues before releasing the file. |
 
 **Dialogue mode** is the default. It includes speech, meaningful on-screen text and subtitled lyrics, and omits sound-only cues. **Accessibility mode** also keeps available speaker labels and sound descriptions. These choices can change the cue count while retaining the source timing for each included cue.
+
+**Each retained cue stays separate**, even if a sentence spans several cues. Only line breaks within a cue may change. When available, the assistant checks matching secondary tracks, audio and frames for missing speech, ambiguous speakers and on-screen signs. It verifies each addition against the scene. A sound-effect label alone does not rule out speech.
 
 ## Quality checks
 
@@ -146,18 +148,10 @@ The skill gives instructions to your assistant. It does not run tests by itself.
 
 1. **Review every cue twice.** Check meaning, speaker and addressee, gender, names, terminology and continuity. The second review needs a separate, authorized reviewer with fresh context. A second self-check is useful but does not qualify as independent.
 2. **Run local checks on the saved file.** Generate checks at runtime and test them on good and deliberately damaged samples. Compare the output with the source map for coverage, exact timing and preserved identifiers. Check SRT structure, tags, UTF-8 with a single BOM, and both RTL marks on every displayed line. No extra scripts are installed or distributed.
-3. **Measure readability.** Aim for at most two lines of about 40 visible characters each and 15–17 characters per second (CPS) or less. Review every cue over two lines, 40 characters per line or 20 CPS. Explain unavoidable exceptions by cue number.
-4. **Report what actually ran.** File parsing, visual inspection and testing in your player are separate checks. A file can parse correctly while a player displays mixed Hebrew and Latin text in the wrong order.
+3. **Check reading speed and direction.** Aim for two lines or fewer, about 40 visible characters per line and at most 15–17 characters per second (CPS). Review any cue over two lines, 40 characters per line or 20 CPS. Check mixed Hebrew and Latin text in the renderer. If an acronym moves, test a matched pair of invisible direction markers around it, leaving Hebrew prefixes and sentence punctuation outside.
+4. **Fix and retest.** Compare revisions to the previous version by source position and time, including missing text, speaker changes, median and 95th-percentile reading speed and fast cues. Recheck corrections in context and run the file checks again.
 
-The report identifies the source, track, mode and file version. Each check gets a status, measurements or a reason, and affected cues with any corrective action. Example rows (illustrative):
-
-| Check | Status | Measured result or reason | Cues and action |
-| --- | --- | --- | --- |
-| Timing | PASS | 11/11 time pairs match | No changes |
-| RTL | FAIL | 13/14 lines valid | Cue 3: restore missing end mark and retest |
-| Target player | NOT TESTED | Player unavailable | Check on the intended device |
-
-**FAIL** blocks completion. Fix the problem, review affected dialogue and rerun validation. If no check fails but a required check is **NOT TESTED**, the result is an unverified draft. Only **PASS** qualifies for final delivery. Both reviews, programmatic checks and any explicitly requested tests are required. An unavailable optional playback check alone does not block delivery.
+**The only translation output is a verified Hebrew SRT per video.** Validation stays internal. If a required check fails or cannot run, the assistant withholds that file and explains what is needed. Other verified files in a batch can still be delivered. A review-only request gives findings without changing your files.
 
 ## Input requirements
 
@@ -185,7 +179,7 @@ If your player doesn't load it automatically, select the SRT from the player's s
 - **Missing dialogue:** Check that the selected track contains the full conversation. A forced track may include only signs or selected foreign-language lines.
 - **Timing drifts:** Confirm the subtitles match the same cut of the film or episode. The skill preserves source timing unless you request retiming.
 
-A successful file check does not guarantee identical display in every player. The completion report distinguishes structural checks from visual playback tests.
+A successful file check does not guarantee identical display in every player. Structural checks, rendered samples and actual playback on your device are separate tests.
 
 ## Privacy and research
 
