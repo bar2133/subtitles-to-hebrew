@@ -1,10 +1,14 @@
-# Subtitles to Hebrew
+# Subtitles to Hebrew — AI translation for SRT and MKV
 
-**English** · [עברית](README.he.md)
+**English** · [עברית — תרגום כתוביות לעברית](README.he.md)
 
-Translate existing subtitles from any language into natural Hebrew. Start with a subtitle file or an embedded track in a video such as an MKV. The result is a separate `.heb.srt` file with the original timing of retained cues and right-to-left (RTL) formatting.
+Translate an SRT file or an embedded MKV subtitle track from any language into natural Hebrew. **`subtitles-to-hebrew`** is an AI agent skill for Claude Code, Codex and other assistants that can read the full skill folder. It produces a separate `.heb.srt` file, keeps the original timing of each retained subtitle and applies right-to-left (RTL) formatting.
 
-The skill consists of [SKILL.md](SKILL.md) and five required Markdown references. It works with LLM tools that can read the package or accept all six files as instructions. No scripts are bundled, and no translation API is required. Local tool requirements depend on the [input format](#input-requirements).
+<p lang="he" dir="rtl">תרגום כתוביות מאנגלית ומשפות נוספות לעברית, מקובץ SRT או מרצועת כתוביות בתוך סרט MKV. התרגום נשמר בקובץ נפרד עם התזמון המקורי ותמיכה בכתיבה מימין לשמאל. <a href="README.he.md">להוראות התקנה ולדוגמאות בעברית</a></p>
+
+The assistant uses surrounding dialogue to decide who is speaking and who is being addressed. That matters in Hebrew: “Are you ready?” can be <strong lang="he" dir="rtl">את מוכנה?</strong> or <strong lang="he" dir="rtl">אתה מוכן?</strong> It also checks punctuation around Latin abbreviations and numbers, such as `FBI` and `08:30`.
+
+The package contains [SKILL.md](SKILL.md) and five required Markdown references. No scripts are bundled, and no translation API is required. Local tool requirements depend on the [input format](#input-requirements).
 
 [Install](#installation) · [Try it](#quick-start) · [Examples](#usage-examples) · [Quality checks](#quality-checks) · [Verify playback](#playback-and-troubleshooting)
 
@@ -76,6 +80,8 @@ On Windows, use your user profile folder in place of `~`. Type `$` in Codex to l
 
 ## Quick start
 
+### How do I translate an English SRT file into Hebrew?
+
 Load the skill, provide your subtitles and replace the filename in this example:
 
 ```text
@@ -107,7 +113,9 @@ The skill keeps a glossary so each name is spelled consistently throughout the s
 
 ## Usage examples
 
-**Extract from an MKV**
+### How do I translate subtitles embedded in an MKV?
+
+Give the assistant the video and specify the source language if it has several subtitle tracks. It skips any MKV that already contains Hebrew subtitles. If the video has no subtitles, you'll need a timed transcript first.
 
 ```text
 Translate the full Japanese track in "Night Train.mkv".
@@ -115,21 +123,21 @@ Use the SDH track for speaker clues. Include any signs that appear only
 in the forced track. Save the Hebrew SRT beside the video.
 ```
 
-**Keep accessible captions**
+### Keep accessible captions
 
 ```text
 Translate "Episode 03.en.sdh.srt" in accessibility mode.
 Keep speaker labels, sound effects and music cues.
 ```
 
-**Customize name handling**
+### Customize name handling
 
 ```text
 Translate "Interview.es.srt" into Hebrew. For this interview, keep
 the guests' names in Spanish to match the on-screen credits.
 ```
 
-**Translate overlapping speech and signs**
+### Translate overlapping speech and signs
 
 ```text
 Translate "Station.en.srt" into Hebrew. When a sign appears during
